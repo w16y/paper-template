@@ -1,8 +1,5 @@
 ---
 toc-depth: 3  # 目次に表示する見出しレベル（1-6）
-page-settings:
-  chars: 40    # 1行あたりの文字数
-  lines: 30    # 1ページあたりの行数
 ---
 
 :::{custom-style="Document Type"}
@@ -132,7 +129,6 @@ Markdownは軽量なマークアップ言語として、シンプルな記法と
 
 - ページ区切り処理（`_pagebreak.lua`）
 - 目次自動挿入（`_toc-inject.lua`）
-- ページ設定管理（`_page-settings.lua`）
 - 引用書式設定（IEEE CSL）
 - 相互参照管理（pandoc-crossref）
 
