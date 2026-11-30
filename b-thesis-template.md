@@ -270,6 +270,8 @@ def process_citations(elem, doc):
 : 表のキャプション {#tbl:table_id}
 ```
 
+セル内で改行する場合は、`1行目<br>2行目` のように改行箇所に `<br>` を記述する。
+
 表への参照は `[@tbl:table_id]` で行う。[@tbl:comparison]は実際の表の例を示している。
 
 | 指標 | 従来型 | 提案手法 |
