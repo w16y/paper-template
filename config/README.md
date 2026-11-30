@@ -1,6 +1,6 @@
 # 設定ファイル
 
-このディレクトリには、Pandocのビルドに必要な設定ファイルが含まれています：
+このディレクトリには、Pandocのビルドに必要な設定ファイルが含まれる：
 
 - `_b-thesis-template.docx` - 卒論Word出力テンプレート
 - `_hinagata-horizontal-ja.docx` - 紀要Word出力テンプレート
