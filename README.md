@@ -43,6 +43,9 @@ make
 # 特定のファイルをビルド
 make INPUT=your_paper.md
 
+# 紀要をビルド
+make INPUT=kiyou-template.md REFERENCE_DOC=config/_hinagata-horizontal-ja.docx
+
 # タイムスタンプなしでビルド（上書き）
 make TIMESTAMP=false INPUT=your_paper.md
 
