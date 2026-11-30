@@ -8,4 +8,4 @@
 - `_output.yaml` - 出力設定
 - `_pagebreak.lua` - ページ区切りフィルター
 - `_toc-inject.lua` - 目次挿入フィルター
-- `_table-linebreak.lua` - 表内改行フィルター
+- `_table.lua` - 表の書式フィルター(列名の中央揃え、セル内の改行)

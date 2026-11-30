@@ -21,7 +21,7 @@ MarkdownとPandocを使用した学術論文執筆のためのテンプレート
 │   ├── _ieee.csl      # IEEE引用スタイル
 │   ├── _output.yaml   # 出力設定
 │   ├── _pagebreak.lua # ページ区切りフィルター
-│   └── _table-linebreak.lua # 表内改行フィルター
+│   └── _table.lua     # 表の書式フィルター
 ├── output/            # 出力ディレクトリ
 └── assets/            # 画像等のリソース
 ```
