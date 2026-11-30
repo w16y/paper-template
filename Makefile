@@ -22,6 +22,7 @@ PANDOC_FLAGS = \
 	--lua-filter=config/_toc-inject.lua \
 	--lua-filter=config/_pagebreak.lua \
 	--lua-filter=config/_page-settings.lua \
+	--lua-filter=config/_table-linebreak.lua \
 	--bibliography=cite.yaml \
 	--csl=config/_ieee.csl \
 	--metadata-file=config/_output.yaml \

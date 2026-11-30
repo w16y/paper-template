@@ -20,7 +20,8 @@ MarkdownとPandocを使用した学術論文執筆のためのテンプレート
 │   ├── _hinagata-horizontal-ja.docx  # Word出力テンプレート
 │   ├── _ieee.csl      # IEEE引用スタイル
 │   ├── _output.yaml   # 出力設定
-│   └── _pagebreak.lua # ページ区切りフィルター
+│   ├── _pagebreak.lua # ページ区切りフィルター
+│   └── _table-linebreak.lua # 表内改行フィルター
 ├── output/            # 出力ディレクトリ
 └── assets/            # 画像等のリソース
 ```
