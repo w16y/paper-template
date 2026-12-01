@@ -7,5 +7,6 @@
 - `_ieee.csl` - IEEE引用スタイル
 - `_output.yaml` - 出力設定
 - `_pagebreak.lua` - ページ区切りフィルター
+- `_refs.lua` - 参考文献フィルター(和文の著者名の区切り)
 - `_toc-inject.lua` - 目次挿入フィルター
 - `_table.lua` - 表の書式フィルター(列名の中央揃え、セル内の改行)
