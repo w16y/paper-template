@@ -25,7 +25,6 @@ Markdownファイル内で以下のように画像を参照できる：
 - PNG
 - JPEG/JPG
 - SVG
-- PDF（LaTeX出力の場合）
 
 ## 推奨事項
 

@@ -3,7 +3,7 @@ toc-depth: 3  # 目次に表示する見出しレベル（1-6）
 ---
 
 :::{custom-style="Document Type"}
-卒業論文 2025年度
+卒業論文 2026年度
 :::
 
 ::: {custom-style="Title"}
