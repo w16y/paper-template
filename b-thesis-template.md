@@ -211,6 +211,48 @@ make INPUT=paper.md
 
 画像の幅は`width`属性で調整可能であり、元のアスペクト比を保ちながら文書に適切なサイズで表示される。
 
+複数の図を横並びにする場合は、`::: side-by-side` と `:::` で囲み、図を空行で区切って並べる。各図には通常の図と同様に番号とキャプションが付く。3枚以上も同様に並べられる。各図の`width`は合計が本文幅を超えないよう指定する（2枚なら45%、3枚なら30%程度）。図は下端で揃うが、高さが異なると見栄えが悪いため、並べる図は高さを揃えて作成するとよい。
+
+2枚の場合:
+
+```markdown
+::: side-by-side
+![キャプションA](ファイルパスA){#fig:ラベル名A width=45%}
+
+![キャプションB](ファイルパスB){#fig:ラベル名B width=45%}
+:::
+```
+
+3枚の場合:
+
+```markdown
+::: side-by-side
+![キャプションA](ファイルパスA){#fig:ラベル名A width=30%}
+
+![キャプションB](ファイルパスB){#fig:ラベル名B width=30%}
+
+![キャプションC](ファイルパスC){#fig:ラベル名C width=30%}
+:::
+```
+
+[@fig:side-left]と[@fig:side-right]は、2列の横並びの例である。
+
+::: side-by-side
+![2列の例（左）](assets/300_100.png){#fig:side-left width=45%}
+
+![2列の例（右）](assets/300_100.png){#fig:side-right width=45%}
+:::
+
+[@fig:side3-left]、[@fig:side3-center]、[@fig:side3-right]は、3列の横並びの例である。
+
+::: side-by-side
+![3列の例（左）](assets/300_100.png){#fig:side3-left width=30%}
+
+![3列の例（中央）](assets/300_100.png){#fig:side3-center width=30%}
+
+![3列の例（右）](assets/300_100.png){#fig:side3-right width=30%}
+:::
+
 ### 引用と参考文献
 
 参考文献は `cite.yaml` で管理し、文献リストは自動生成される。`cite.yaml`では以下の形式で文献を記述する。

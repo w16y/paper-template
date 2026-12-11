@@ -1,148 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="700" height="550" xmlns="http://www.w3.org/2000/svg">
+<svg width="660" height="390" viewBox="10 70 660 390" xmlns="http://www.w3.org/2000/svg"
+     font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="16">
   <defs>
-    <!-- 矢印マーカー -->
-    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto">
-      <polygon points="0 0, 7 2.5, 0 5" fill="#424242" />
-    </marker>
-    <marker id="arrowhead-feedback" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto">
-      <polygon points="0 0, 7 2.5, 0 5" fill="#757575" />
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#000"/>
     </marker>
   </defs>
 
-  <!-- 背景 -->
-  <rect width="700" height="550" fill="#ffffff"/>
-
-  <!-- タイトル -->
-  <text x="350" y="40" text-anchor="middle" font-size="24" font-weight="bold"
-        font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif" fill="#333">
-    卒業論文執筆ワークフロー
-  </text>
+  <rect x="10" y="70" width="660" height="390" fill="#fff"/>
 
   <!-- ボックス -->
-  <!-- テーマ設定 -->
-  <rect x="70" y="80" width="140" height="70" fill="#4CAF50"
-        stroke="#388E3C" stroke-width="2" rx="8"/>
-  <text x="140" y="120" text-anchor="middle" fill="white" font-size="16"
-        font-weight="500" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif">
-    テーマ設定
-  </text>
+  <g fill="#fff" stroke="#000" stroke-width="1.5">
+    <!-- 1行目（左→右） -->
+    <rect x="110" y="80" width="140" height="70" rx="6"/>
+    <rect x="310" y="80" width="140" height="70" rx="6"/>
+    <rect x="510" y="80" width="140" height="70" rx="6"/>
+    <!-- 2行目（右→左） -->
+    <rect x="510" y="230" width="140" height="70" rx="6"/>
+    <rect x="310" y="230" width="140" height="70" rx="6"/>
+    <rect x="110" y="230" width="140" height="70" rx="6"/>
+    <!-- 3行目（左→右） -->
+    <rect x="110" y="380" width="140" height="70" rx="6"/>
+    <rect x="310" y="380" width="140" height="70" rx="6"/>
+    <rect x="510" y="380" width="140" height="70" rx="6"/>
+  </g>
 
-  <!-- 文献調査 -->
-  <rect x="280" y="80" width="140" height="70" fill="#2196F3"
-        stroke="#1976D2" stroke-width="2" rx="8"/>
-  <text x="350" y="120" text-anchor="middle" fill="white" font-size="16"
-        font-weight="500" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif">
-    文献調査
-  </text>
-
-  <!-- 研究計画 -->
-  <rect x="490" y="80" width="140" height="70" fill="#FF9800"
-        stroke="#F57C00" stroke-width="2" rx="8"/>
-  <text x="560" y="120" text-anchor="middle" fill="white" font-size="16"
-        font-weight="500" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif">
-    研究計画
-  </text>
-
-  <!-- 実験・調査 -->
-  <rect x="175" y="200" width="140" height="70" fill="#9C27B0"
-        stroke="#7B1FA2" stroke-width="2" rx="8"/>
-  <text x="245" y="240" text-anchor="middle" fill="white" font-size="16"
-        font-weight="500" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif">
-    実験・調査
-  </text>
-
-  <!-- データ分析 -->
-  <rect x="385" y="200" width="140" height="70" fill="#00BCD4"
-        stroke="#0097A7" stroke-width="2" rx="8"/>
-  <text x="455" y="240" text-anchor="middle" fill="white" font-size="16"
-        font-weight="500" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif">
-    データ分析
-  </text>
-
-  <!-- 論文執筆 -->
-  <rect x="280" y="320" width="140" height="70" fill="#795548"
-        stroke="#5D4037" stroke-width="2" rx="8"/>
-  <text x="350" y="360" text-anchor="middle" fill="white" font-size="16"
-        font-weight="500" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif">
-    論文執筆
-  </text>
-
-  <!-- 指導教員確認 -->
-  <rect x="70" y="440" width="140" height="70" fill="#607D8B"
-        stroke="#455A64" stroke-width="2" rx="8"/>
-  <text x="140" y="475" text-anchor="middle" fill="white" font-size="16"
-        font-weight="500" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif">
-    指導教員
-  </text>
-  <text x="140" y="492" text-anchor="middle" fill="white" font-size="16"
-        font-weight="500" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif">
-    確認
-  </text>
-
-  <!-- 最終稿作成 -->
-  <rect x="280" y="440" width="140" height="70" fill="#E91E63"
-        stroke="#C2185B" stroke-width="2" rx="8"/>
-  <text x="350" y="480" text-anchor="middle" fill="white" font-size="16"
-        font-weight="500" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif">
-    最終稿作成
-  </text>
-
-  <!-- 提出 -->
-  <rect x="490" y="440" width="140" height="70" fill="#3F51B5"
-        stroke="#303F9F" stroke-width="2" rx="8"/>
-  <text x="560" y="480" text-anchor="middle" fill="white" font-size="16"
-        font-weight="500" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif">
-    提出
-  </text>
+  <!-- ラベル -->
+  <g text-anchor="middle" fill="#000">
+    <text x="180" y="121">テーマ設定</text>
+    <text x="380" y="121">文献調査</text>
+    <text x="580" y="121">研究計画</text>
+    <text x="580" y="271">実験・調査</text>
+    <text x="380" y="271">データ分析</text>
+    <text x="180" y="271">論文執筆</text>
+    <text x="180" y="421">指導教員確認</text>
+    <text x="380" y="421">最終稿作成</text>
+    <text x="580" y="421">提出</text>
+  </g>
 
   <!-- 矢印 -->
-  <!-- テーマ設定 -> 文献調査 -->
-  <line x1="210" y1="115" x2="280" y2="115" stroke="#424242" stroke-width="2.5"
-        marker-end="url(#arrowhead)"/>
+  <g stroke="#000" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="250" y1="115" x2="310" y2="115"/>
+    <line x1="450" y1="115" x2="510" y2="115"/>
+    <line x1="580" y1="150" x2="580" y2="230"/>
+    <line x1="510" y1="265" x2="450" y2="265"/>
+    <line x1="310" y1="265" x2="250" y2="265"/>
+    <line x1="180" y1="300" x2="180" y2="380"/>
+    <line x1="250" y1="415" x2="310" y2="415"/>
+    <line x1="450" y1="415" x2="510" y2="415"/>
+  </g>
 
-  <!-- 文献調査 -> 研究計画 -->
-  <line x1="420" y1="115" x2="490" y2="115" stroke="#424242" stroke-width="2.5"
-        marker-end="url(#arrowhead)"/>
-
-  <!-- 文献調査 -> 実験・調査 -->
-  <line x1="330" y1="150" x2="265" y2="200" stroke="#424242" stroke-width="2.5"
-        marker-end="url(#arrowhead)"/>
-
-  <!-- 研究計画 -> データ分析 -->
-  <line x1="540" y1="150" x2="475" y2="200" stroke="#424242" stroke-width="2.5"
-        marker-end="url(#arrowhead)"/>
-
-  <!-- 実験・調査 -> データ分析 -->
-  <line x1="315" y1="235" x2="385" y2="235" stroke="#424242" stroke-width="2.5"
-        marker-end="url(#arrowhead)"/>
-
-  <!-- データ分析 -> 論文執筆 -->
-  <line x1="435" y1="270" x2="370" y2="320" stroke="#424242" stroke-width="2.5"
-        marker-end="url(#arrowhead)"/>
-
-  <!-- 論文執筆 -> 指導教員確認 -->
-  <line x1="300" y1="390" x2="160" y2="440" stroke="#424242" stroke-width="2.5"
-        marker-end="url(#arrowhead)"/>
-
-  <!-- 論文執筆 -> 最終稿作成 -->
-  <line x1="350" y1="390" x2="350" y2="440" stroke="#424242" stroke-width="2.5"
-        marker-end="url(#arrowhead)"/>
-
-  <!-- 最終稿作成 -> 提出 -->
-  <line x1="420" y1="475" x2="490" y2="475" stroke="#424242" stroke-width="2.5"
-        marker-end="url(#arrowhead)"/>
-
-  <!-- フィードバックループ（破線）：指導教員確認 -> 論文執筆 -->
-  <path d="M 70 475 L 40 475 L 40 355 L 280 355"
-        stroke="#757575" stroke-width="2" stroke-dasharray="8,4" fill="none"
-        marker-end="url(#arrowhead-feedback)"/>
-
-  <!-- フィードバックラベル -->
-  <rect x="35" y="405" width="80" height="26" fill="white" fill-opacity="0.95"
-        rx="4" stroke="#757575" stroke-width="1"/>
-  <text x="75" y="423" text-anchor="middle" font-size="13" fill="#757575"
-        font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif">
-    修正指示
-  </text>
+  <!-- フィードバックループ（破線）: 指導教員確認 → 論文執筆 -->
+  <path d="M 110 415 L 80 415 L 80 265 L 110 265" fill="none"
+        stroke="#000" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <text x="72" y="345" text-anchor="end" font-size="13" fill="#000">修正指示</text>
 </svg>

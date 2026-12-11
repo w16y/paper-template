@@ -22,6 +22,7 @@ MarkdownとPandocを使用した学術論文執筆のためのテンプレート
 │   ├── _hinagata-horizontal-ja.docx  # 紀要Word出力テンプレート
 │   ├── _ieee.csl         # IEEE引用スタイル
 │   ├── _output.yaml      # 出力設定
+│   ├── _figure.lua       # 図の横並びフィルター
 │   ├── _pagebreak.lua    # ページ区切りフィルター
 │   ├── _refs.lua         # 参考文献フィルター
 │   ├── _table.lua        # 表の書式フィルター
