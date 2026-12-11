@@ -18,7 +18,7 @@ function Para(elem)
     local toc_field = string.format(
       '<w:p><w:pPr><w:pStyle w:val="af0"/></w:pPr><w:r><w:t>目次</w:t></w:r></w:p>' ..
       '<w:p><w:fldSimple w:instr="TOC \\o &quot;%d-%d&quot; \\h \\z \\u" w:dirty="true">' ..
-      '<w:r><w:rPr><w:noProof/></w:rPr><w:t>Right-click and select Update Field</w:t></w:r></w:fldSimple></w:p>',
+      '<w:r><w:rPr><w:noProof/></w:rPr><w:t>右クリックでフィールドを更新</w:t></w:r></w:fldSimple></w:p>',
       toc_depth_start, toc_depth_end
     )
     return pandoc.RawBlock('openxml', toc_field)

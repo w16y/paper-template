@@ -73,6 +73,13 @@ local function newpage(format)
   end
 end
 
+--- Section break (next page) with the same grid as the reference doc.
+local section_break =
+  '<w:p><w:pPr><w:sectPr>' ..
+  '<w:type w:val="nextPage"/>' ..
+  '<w:docGrid w:type="linesAndChars" w:linePitch="405" w:charSpace="2242"/>' ..
+  '</w:sectPr></w:pPr></w:p>'
+
 local function is_newpage_command(command)
   return command:match '^\\newpage%{?%}?$'
     or command:match '^\\pagebreak%{?%}?$'
@@ -103,21 +110,15 @@ function RawBlock (el)
   if el.format:match 'tex' and is_section_break_command(el.text) then
     if FORMAT == 'docx' then
       -- Insert a section break (next page) in Word, no footer for this section
-      return pandoc.RawBlock('openxml',
-        '<w:p><w:pPr><w:sectPr>' ..
-        '<w:type w:val="nextPage"/>' ..
-        '</w:sectPr></w:pPr></w:p>')
+      return pandoc.RawBlock('openxml', section_break)
     end
   end
   -- check for content start command
   if el.format:match 'tex' and is_content_start_command(el.text) then
     if FORMAT == 'docx' then
       -- Section break for TOC (no footer), then page number reset for next section
-      -- The footer will be inherited from the final sectPr in _page-settings.lua
-      return pandoc.RawBlock('openxml',
-        '<w:p><w:pPr><w:sectPr>' ..
-        '<w:type w:val="nextPage"/>' ..
-        '</w:sectPr></w:pPr></w:p>')
+      -- The footer comes from the final sectPr in the reference doc
+      return pandoc.RawBlock('openxml', section_break)
     end
   end
   -- otherwise, leave the block unchanged

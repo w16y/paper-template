@@ -1,6 +1,6 @@
 # 学術論文執筆テンプレート
 
-MarkdownとPandocを使用した学術論文執筆のためのテンプレートです。
+MarkdownとPandocを使用した学術論文執筆のためのテンプレート。
 
 ## 特徴
 
@@ -13,35 +13,43 @@ MarkdownとPandocを使用した学術論文執筆のためのテンプレート
 
 ```
 .
-├── template.md         # 論文テンプレート
-├── cite.yaml          # 参考文献
-├── Makefile           # ビルド自動化
-├── config/            # Pandoc設定ファイル
-│   ├── _hinagata-horizontal-ja.docx  # Word出力テンプレート
-│   ├── _ieee.csl      # IEEE引用スタイル
-│   ├── _output.yaml   # 出力設定
-│   ├── _pagebreak.lua # ページ区切りフィルター
-│   └── _table-linebreak.lua # 表内改行フィルター
-├── output/            # 出力ディレクトリ
-└── assets/            # 画像等のリソース
+├── b-thesis-template.md  # 卒論テンプレート
+├── kiyou-template.md     # 紀要テンプレート
+├── cite.yaml             # 参考文献
+├── Makefile              # ビルド自動化
+├── config/               # Pandoc設定ファイル
+│   ├── _b-thesis-template.docx       # 卒論Word出力テンプレート
+│   ├── _hinagata-horizontal-ja.docx  # 紀要Word出力テンプレート
+│   ├── _ieee.csl         # IEEE引用スタイル
+│   ├── _output.yaml      # 出力設定
+│   ├── _figure.lua       # 図の横並びフィルター
+│   ├── _pagebreak.lua    # ページ区切りフィルター
+│   ├── _refs.lua         # 参考文献フィルター
+│   ├── _table.lua        # 表の書式フィルター
+│   └── _toc-inject.lua   # 目次挿入フィルター
+├── output/               # 出力ディレクトリ
+└── assets/               # 画像等のリソース
 ```
 
 ## 使い方
 
 ### 1. 新しい論文の作成
 
-1. `template.md`をベースに執筆
-2. YAMLヘッダー（title, author等）を編集
+1. `b-thesis-template.md`をベースに執筆
+2. 先頭の `:::` ブロック（題目、所属、氏名等）を編集
 3. 各セクションに内容を記入
 
 ### 2. 論文のビルド（Docker使用）
 
 ```bash
-# デフォルト（template.md）をビルド
+# デフォルト（b-thesis-template.md）をビルド
 make
 
 # 特定のファイルをビルド
 make INPUT=your_paper.md
+
+# 紀要をビルド
+make INPUT=kiyou-template.md REFERENCE_DOC=config/_hinagata-horizontal-ja.docx
 
 # タイムスタンプなしでビルド（上書き）
 make TIMESTAMP=false INPUT=your_paper.md
@@ -84,7 +92,7 @@ make help
     year: 2024
 ```
 
-> **注意**: 日本語の著者名には `literal` フィールドを使用してください。`family`/`given` を使うと名前がイニシャルに省略されピリオドが付いてしまいます。
+> **注意**: 日本語の著者名には `literal` フィールドを使用する。`family`/`given` を使うと名前がイニシャルに省略されピリオドが付く。
 
 本文中での引用：
 ```markdown

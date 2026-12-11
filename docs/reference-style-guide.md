@@ -1,7 +1,7 @@
 # 参考文献の記載形式
 
 > [!NOTE]
-> **出典**: 本ガイドは以下の情報処理学会の執筆案内に基づいています。
+> **出典**: 本ガイドは以下の情報処理学会の執筆案内に基づく。
 >
 > - [論文誌ジャーナル 原稿執筆案内](https://www.ipsj.or.jp/journal/submit/ronbun_j_prms.html)
 > - [会誌「情報処理」原稿執筆案内](https://www.ipsj.or.jp/magazine/sippitsu/kaishi.html)

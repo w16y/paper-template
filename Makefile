@@ -1,8 +1,11 @@
 # Makefile for building research bulletin papers
-# Usage: make [target] [INPUT=file.md] [TIMESTAMP=false]
+# Usage: make [target] [INPUT=file.md] [REFERENCE_DOC=file.docx] [TIMESTAMP=false]
 
 # Default input file
 INPUT ?= b-thesis-template.md
+
+# Word reference document
+REFERENCE_DOC ?= config/_b-thesis-template.docx
 
 # Output configuration
 OUTPUT_NAME = $(basename $(INPUT))
@@ -18,11 +21,12 @@ OUTPUT_DIR = output
 PANDOC_FLAGS = \
 	--filter pandoc-crossref \
 	--citeproc \
-	--reference-doc=config/_b-thesis-template.docx \
+	--reference-doc=$(REFERENCE_DOC) \
 	--lua-filter=config/_toc-inject.lua \
 	--lua-filter=config/_pagebreak.lua \
-	--lua-filter=config/_page-settings.lua \
-	--lua-filter=config/_table-linebreak.lua \
+	--lua-filter=config/_table.lua \
+	--lua-filter=config/_figure.lua \
+	--lua-filter=config/_refs.lua \
 	--bibliography=cite.yaml \
 	--csl=config/_ieee.csl \
 	--metadata-file=config/_output.yaml \
@@ -54,7 +58,7 @@ clean:
 # Show help
 .PHONY: help
 help:
-	@echo "Usage: make [target] [INPUT=file.md] [TIMESTAMP=false]"
+	@echo "Usage: make [target] [INPUT=file.md] [REFERENCE_DOC=file.docx] [TIMESTAMP=false]"
 	@echo ""
 	@echo "Targets:"
 	@echo "  build  - Build DOCX (default)"
@@ -65,5 +69,6 @@ help:
 	@echo "  make                         # Build with timestamp"
 	@echo "  make TIMESTAMP=false         # Build without timestamp"
 	@echo "  make INPUT=paper.md          # Build specific file"
+	@echo "  make INPUT=kiyou-template.md REFERENCE_DOC=config/_hinagata-horizontal-ja.docx  # Build kiyou"
 	@echo ""
 	@echo "Note: All builds use Docker (pandoc/core:latest)"
