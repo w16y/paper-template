@@ -61,6 +61,15 @@ make clean
 make help
 ```
 
+### VSCodeでプレビュー
+
+推奨拡張の [Office Preview](https://marketplace.visualstudio.com/items?itemName=zero3.office-preview)（`zero3.office-preview`）を入れると、`output/` のDOCXをVSCode内で表示できる。
+
+1. `output/` のDOCXをクリックして開く（初回のみ描画エンジンibisOfficeを約44MBダウンロードする）
+2. `make TIMESTAMP=false INPUT=your_paper.md` で再ビルドすると、表示が自動で更新される（タイムスタンプ付きのビルドは別ファイルになるため更新されない）
+
+> **注意**: プレビューはWordとは別の描画エンジンによるもの。体裁の最終確認はWordで行う。
+
 ### 3. 参考文献の管理
 
 `cite.yaml`に参考文献を追加：
