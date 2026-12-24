@@ -1,41 +1,37 @@
 {
+  // ビルドタスク（Mac は Cmd+Shift+B、Windows は Ctrl+Shift+B）で原稿を docx に変換して開き、続けて見本を docx に変換する。
+  // ターミナルは、変換に失敗したときだけ表示する（reveal: silent）。
+  // 提出用は、ファイル名に日時を付けて保存し、保存したファイル（output/ の最新のもの）を開く。
+  // 提出用ビルド(docx + pdf) は、同じ名前の pdf も Mac の Word で書き出し、pdf を開く。フォルダーを Mac で直接開いたウィンドウで実行する（Dev Container の中からは Word を呼び出せない）。
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Build DOCX (default)",
+      "label": "docxをプレビュー",
       "type": "shell",
-      "command": "make",
-      "group": "build",
+      "command": "make TIMESTAMP=false && code output/b-thesis.docx && make TIMESTAMP=false INPUT=b-thesis-samples.md",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "silent" },
       "problemMatcher": []
     },
     {
-      "label": "Build DOCX (no timestamp)",
+      "label": "提出用ビルド(docx)",
       "type": "shell",
-      "command": "make",
-      "args": ["TIMESTAMP=false"],
-      "group": "build",
+      "command": "make && code \"$(ls -t output/b-thesis_*.docx | head -n 1)\"",
+      "presentation": { "reveal": "silent" },
       "problemMatcher": []
     },
     {
-      "label": "Build DOCX for current file",
+      "label": "提出用ビルド(docx + pdf)",
       "type": "shell",
-      "command": "make",
-      "args": ["INPUT=${fileBasename}"],
-      "group": "build",
+      "command": "make pdf && open \"$(ls -t output/b-thesis_*.pdf | head -n 1)\"",
+      "presentation": { "reveal": "silent" },
       "problemMatcher": []
     },
     {
-      "label": "Clean output",
+      "label": "output/ の中身を削除",
       "type": "shell",
-      "command": "make",
-      "args": ["clean"],
-      "problemMatcher": []
-    },
-    {
-      "label": "Show help",
-      "type": "shell",
-      "command": "make",
-      "args": ["help"],
+      "command": "make clean",
+      "presentation": { "reveal": "silent" },
       "problemMatcher": []
     }
   ]

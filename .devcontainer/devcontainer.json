@@ -1,0 +1,19 @@
+{
+  "name": "paper-template",
+  "build": { "dockerfile": "Dockerfile" },
+  // Installs the fonts of the thesis docx on the PC (not in the container). Windows runs the first command,
+  // Mac the second (Linux does nothing). A failure must not stop the container, hence the last "exit 0".
+  "initializeCommand": "powershell -ExecutionPolicy Bypass -File scripts/install-fonts.ps1 || sh scripts/install-fonts.sh || exit 0",
+  // LOCAL_WORKSPACE_FOLDER is the path of this folder on the PC: Office Preview opens a docx in Word with it.
+  "containerEnv": { "TZ": "Asia/Tokyo", "LOCAL_WORKSPACE_FOLDER": "${localWorkspaceFolder}" },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "editorconfig.editorconfig",
+        "mosapride.zenkaku",
+        "yzhang.markdown-all-in-one",
+        "zero3.office-preview"
+      ]
+    }
+  }
+}

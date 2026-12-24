@@ -1,6 +1,12 @@
 {
-  "cSpell.words": [
-    "hinagata",
-    "hoge"
-  ]
+  // ビルド後に開く DOCX が別のグループ（右の分割）で開いていれば、そのタブを使う
+  "workbench.editor.revealIfOpen": true,
+  // 編集中の Markdown と同じグループで DOCX を開いたら、右に分割して表示する（Office Preview 0.2.0 以降）
+  "officePreview.openBeside": true,
+  // Pandoc の引用 [@key] や相互参照 [@fig:label] を、未定義の参照リンクとして警告しない
+  "markdown.validate.referenceLinks.enabled": "ignore",
+  // Markdown に貼り付けた画像やドラッグした画像を assets/ に保存する
+  "markdown.copyFiles.destination": {
+    "**/*.md": "assets/"
+  }
 }

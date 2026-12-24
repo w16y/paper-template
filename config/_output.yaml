@@ -6,4 +6,12 @@ figPrefix: "図"
 eqnPrefix: "式"
 tblPrefix: "表"
 lstPrefix: "コード"
+# キャプションは「図1　題」、本文での参照は「図1」の形式にする（pandoc-crossrefの既定は「図 1: 題」と「図 1」）
+figureTemplate: "$$figureTitle$$$$i$$　$$t$$"
+tableTemplate: "$$tableTitle$$$$i$$　$$t$$"
+listingTemplate: "$$listingTitle$$$$i$$　$$t$$"
+figPrefixTemplate: "$$p$$$$i$$"
+eqnPrefixTemplate: "$$p$$$$i$$"
+tblPrefixTemplate: "$$p$$$$i$$"
+lstPrefixTemplate: "$$p$$$$i$$"
 ---

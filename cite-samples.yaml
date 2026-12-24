@@ -1,0 +1,288 @@
+# 見本の論文の参考文献。文献の種類ごとの例を含む
+# CSL-YAML形式で記述
+# 詳細: https://pandoc.org/MANUAL.html#citations
+#
+# 著者名の記述方法:
+#   英語名 → family/given を使用（イニシャルに自動変換される）
+#     - family: Smith
+#       given: John
+#   日本語名 → literal を使用（フルネームがそのまま出力される）
+#     - literal: 山田太郎
+#
+# 欧文の雑誌論文、会議論文、技術レポート、学位論文、プレプリント、ソフトウェア、データベースの例は、
+# SIST 02-2007「参照文献の書き方」の記述例にある文献を使う
+#   https://warp.ndl.go.jp/web/20220119000000/jipsti.jst.go.jp/sist/index.html
+
+references:
+  # 例: 和文の雑誌論文
+  - id: arakane2005
+    type: article-journal
+    author:
+      - literal: 荒金陽助
+      - literal: 下川清志
+      - literal: "金井　敦"
+    title: "音声対話システムにおけるスケーラビリティ評価モデルの検討"
+    container-title: 情報処理学会論文誌
+    volume: 46
+    issue: 9
+    page: 2269-2278
+    issued:
+      year: 2005
+
+  # 例: 欧文の雑誌論文
+  - id: takayama2004
+    type: article-journal
+    author:
+      - family: Takayama
+        given: Chitoshi
+      - family: Inoue
+        given: Yoshiro
+    title: "Morphological development and maturation of the GABAergic synapses in the mouse cerebellar granular layer"
+    container-title: Developmental Brain Research
+    volume: 150
+    issue: 2
+    page: 177-190
+    DOI: "10.1016/j.devbrainres.2004.03.011"
+    issued:
+      year: 2004
+
+  # 例: 書籍
+  - id: knuth1984
+    type: book
+    author:
+      - family: Knuth
+        given: Donald E.
+    title: "The TeXbook"
+    publisher: Addison-Wesley
+    publisher-place: Reading, Massachusetts
+    ISBN: "0-201-13447-0"
+    issued:
+      year: 1984
+
+  # 例: ウェブサイト
+  - id: macfarlane2026
+    type: webpage
+    author:
+      - family: MacFarlane
+        given: John
+    title: "Pandoc User's Guide"
+    URL: https://pandoc.org/MANUAL.html
+    accessed:
+      year: 2026
+      month: 12
+      day: 23
+
+  # 例: シリーズの書籍
+  - id: xie2018
+    type: book
+    author:
+      - family: Xie
+        given: Yihui
+      - family: Allaire
+        given: J.J.
+      - family: Grolemund
+        given: Garrett
+    title: "R Markdown: The Definitive Guide"
+    collection-title: "The R Series"
+    publisher: Chapman and Hall/CRC
+    publisher-place: Boca Raton, Florida
+    ISBN: "9781138359338"
+    issued:
+      year: 2018
+
+  # 例: 会議論文
+  - id: phan2000
+    type: paper-conference
+    author:
+      - family: Phan
+        given: Anh Tuan
+      - family: Leroy
+        given: Jean-Louis
+    title: "Intramolecular i-motif structures of telomeric DNA"
+    container-title: "Proceedings of the Eleventh Conversation in Biomolecular Stereodynamics"
+    event-place: "Albany, NY, USA"
+    publisher: Adenine Press
+    page: 245-251
+    issued:
+      year: 2000
+
+  # 例: 技術レポート
+  - id: kadokura2005
+    type: report
+    author:
+      - literal: 門倉真二
+      - literal: 加藤央之
+    title: "非静力学気象モデルと統計的手法を用いた風速予測手法の評価"
+    number: V04032
+    publisher: 電力中央研究所
+    issued:
+      year: 2005
+
+  # 例: 学位論文
+  - id: koizumi2000
+    type: thesis
+    author:
+      - literal: 小泉智史
+    title: "走行車両の時制階層型環境危険度推論システムに関する研究"
+    genre: 博士論文
+    publisher: 東京工業大学
+    issued:
+      year: 2000
+
+  # 例: プレプリント
+  - id: wang2005
+    type: article
+    author:
+      - family: Wang
+        given: Lifan
+    title: "Dust around Type Ia supernovae"
+    number: astro-ph/0511003
+    publisher: arXiv
+    URL: https://arxiv.org/abs/astro-ph/0511003
+    issued:
+      year: 2005
+    accessed:
+      year: 2026
+      month: 12
+      day: 24
+
+  # 例: ソフトウェア
+  - id: ooura2001
+    type: software
+    author:
+      - literal: 大浦拓哉
+    title: "FFTとAGMによる円周率計算プログラム"
+    version: LG1.1.2-MP1.5.2af
+    URL: https://www.kurims.kyoto-u.ac.jp/~ooura/pi_fft-j.html
+    issued:
+      year: 2001
+    accessed:
+      year: 2026
+      month: 12
+      day: 24
+
+  # 例: データベース
+  - id: csd2006
+    type: dataset
+    author:
+      - literal: Cambridge Crystallographic Data Centre
+    title: "The Cambridge Structural Database"
+    version: "5.27"
+    publisher-place: "Cambridge, UK"
+    issued:
+      year: 2006
+
+  - id: lamport1994
+    type: book
+    author:
+      - family: Lamport
+        given: Leslie
+    title: "LaTeX: A Document Preparation System"
+    edition: 2
+    publisher: Addison-Wesley
+    publisher-place: Reading, Massachusetts
+    ISBN: "0-201-52983-1"
+    issued:
+      year: 1994
+
+  - id: gruber2004
+    type: webpage
+    author:
+      - family: Gruber
+        given: John
+    title: "Markdown"
+    container-title: Daring Fireball
+    URL: https://daringfireball.net/projects/markdown/
+    issued:
+      year: 2004
+    accessed:
+      year: 2026
+      month: 12
+
+  # 例: オンラインジャーナルの記事
+  - id: tenen2014
+    type: article-journal
+    author:
+      - family: Tenen
+        given: Dennis
+      - family: Wythoff
+        given: Grant
+    title: "Sustainable Authorship in Plain Text using Pandoc and Markdown"
+    container-title: Programming Historian
+    volume: 3
+    DOI: "10.46430/phen0041"
+    issued:
+      year: 2014
+
+  - id: healy2026
+    type: report
+    author:
+      - family: Healy
+        given: Kieran
+    title: "The Plain Person's Guide to Plain-Text Social Science"
+    URL: https://plain-text.co/
+    issued:
+      year: 2026
+      month: 12
+    accessed:
+      year: 2026
+      month: 12
+
+  - id: commonmark2024
+    type: webpage
+    author:
+      - family: MacFarlane
+        given: John
+    title: "CommonMark Spec, Version 0.31.2"
+    URL: https://spec.commonmark.org/0.31.2/
+    issued:
+      year: 2024
+      month: 1
+      day: 28
+    accessed:
+      year: 2026
+      month: 12
+      day: 23
+
+  - id: gfm2019
+    type: webpage
+    author:
+      - literal: GitHub
+    title: "GitHub Flavored Markdown Spec, Version 0.29-gfm"
+    URL: https://github.github.com/gfm/
+    issued:
+      year: 2019
+      month: 4
+      day: 6
+    accessed:
+      year: 2026
+      month: 12
+      day: 23
+
+  - id: multimarkdown2023
+    type: webpage
+    author:
+      - family: Penney
+        given: Fletcher T.
+    title: "MultiMarkdown User's Guide, Version 6.6.0"
+    URL: https://fletcher.github.io/MultiMarkdown-6/
+    issued:
+      year: 2023
+      month: 5
+      day: 25
+    accessed:
+      year: 2026
+      month: 12
+      day: 23
+
+  - id: phpextra
+    type: webpage
+    author:
+      - family: Fortin
+        given: Michel
+    title: "PHP Markdown Extra"
+    URL: https://michelf.ca/projects/php-markdown/extra/
+    accessed:
+      year: 2026
+      month: 12
+      day: 23

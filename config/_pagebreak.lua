@@ -73,11 +73,14 @@ local function newpage(format)
   end
 end
 
---- Section break (next page) with the same grid as the reference doc.
+--- Section break (next page) with the same page setup as the thesis reference doc
+--- (A4, margins 35mm top and 30mm elsewhere, 40 characters x 36 lines).
 local section_break =
   '<w:p><w:pPr><w:sectPr>' ..
   '<w:type w:val="nextPage"/>' ..
-  '<w:docGrid w:type="linesAndChars" w:linePitch="405" w:charSpace="2242"/>' ..
+  '<w:pgSz w:w="11906" w:h="16838"/>' ..
+  '<w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/>' ..
+  '<w:docGrid w:type="linesAndChars" w:linePitch="360" w:charSpace="506"/>' ..
   '</w:sectPr></w:pPr></w:p>'
 
 local function is_newpage_command(command)
@@ -125,6 +128,15 @@ function RawBlock (el)
   return nil
 end
 
+--- Mark a chapter heading with the class "nopagebreak". Pandoc cannot override the paragraph format of a single
+--- heading, so _postprocess.sh turns off the page break of the style "heading 1" where it finds this mark.
+function Header (el)
+  if FORMAT == 'docx' and el.level == 1 and el.classes:includes 'nopagebreak' then
+    el.content:insert(pandoc.RawInline('openxml', '<!--nopagebreak-->'))
+    return el
+  end
+end
+
 -- Turning paragraphs which contain nothing but a form feed
 -- characters into line breaks.
 function Para (el)
@@ -135,5 +147,5 @@ end
 
 return {
   {Meta = pagebreaks_from_config},
-  {RawBlock = RawBlock, Para = Para}
+  {RawBlock = RawBlock, Para = Para, Header = Header}
 }
