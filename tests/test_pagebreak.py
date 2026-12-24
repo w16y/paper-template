@@ -17,8 +17,6 @@ title: 題目
 student-id: 0103099
 ---
 
-[TOC]
-
 # 改ページする章
 
 # 改ページしない章 {.nopagebreak}

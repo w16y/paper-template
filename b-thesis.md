@@ -12,16 +12,6 @@ toc-depth: 3  # 目次に表示する見出しレベル（1-6）
 bibliography: cite.yaml  # 参考文献のファイル
 ---
 
-<!-- 書き方は、b-thesis-samples.md を参照する。このようなコメントは、docxに出力されない -->
-
-<!-- 表紙と目次の区切り。\contentstart まで変更しない -->
-
-\sectionbreak
-
-[TOC]
-
-\contentstart
-
 # 序論
 
 # 関連技術・サービス
@@ -39,6 +29,8 @@ bibliography: cite.yaml  # 参考文献のファイル
 # 謝辞 {.unnumbered}
 
 # 参考文献 {.unnumbered}
+
+<!-- 次の2行は、変換するときに、本文で引用した文献の一覧に置き換わる。変更しない -->
 
 ::: {#refs}
 :::

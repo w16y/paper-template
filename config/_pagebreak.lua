@@ -73,27 +73,9 @@ local function newpage(format)
   end
 end
 
---- Section break (next page) with the same page setup as the thesis reference doc
---- (A4, margins 35mm top and 30mm elsewhere, 40 characters x 36 lines).
-local section_break =
-  '<w:p><w:pPr><w:sectPr>' ..
-  '<w:type w:val="nextPage"/>' ..
-  '<w:pgSz w:w="11906" w:h="16838"/>' ..
-  '<w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/>' ..
-  '<w:docGrid w:type="linesAndChars" w:linePitch="360" w:charSpace="506"/>' ..
-  '</w:sectPr></w:pPr></w:p>'
-
 local function is_newpage_command(command)
   return command:match '^\\newpage%{?%}?$'
     or command:match '^\\pagebreak%{?%}?$'
-end
-
-local function is_section_break_command(command)
-  return command:match '^\\sectionbreak%{?%}?$'
-end
-
-local function is_content_start_command(command)
-  return command:match '^\\contentstart%{?%}?$'
 end
 
 -- Filter function called on each RawBlock element.
@@ -108,21 +90,6 @@ function RawBlock (el)
     -- use format-specific pagebreak marker. FORMAT is set by pandoc to
     -- the targeted output format.
     return newpage(FORMAT)
-  end
-  -- check for section break command
-  if el.format:match 'tex' and is_section_break_command(el.text) then
-    if FORMAT == 'docx' then
-      -- Insert a section break (next page) in Word, no footer for this section
-      return pandoc.RawBlock('openxml', section_break)
-    end
-  end
-  -- check for content start command
-  if el.format:match 'tex' and is_content_start_command(el.text) then
-    if FORMAT == 'docx' then
-      -- Section break for TOC (no footer), then page number reset for next section
-      -- The footer comes from the final sectPr in the reference doc
-      return pandoc.RawBlock('openxml', section_break)
-    end
   end
   -- otherwise, leave the block unchanged
   return nil
